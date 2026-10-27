@@ -59,7 +59,13 @@ jobs:
             DEBIAN_FRONTEND=noninteractive sudo apt install -yq \
               7zip attr ccache clang ffmpeg \
               libbrotli-dev libbz2-dev libgtest-dev libprotobuf-dev libunwind-dev libpcre2-dev \
-              libzstd-dev linux-modules-extra-$(uname -r) lld protobuf-compiler webp openjdk-17-jdk
+              libzstd-dev lld protobuf-compiler webp openjdk-17-jdk
+              kernel="$(uname -r)"
+              if (( ${kernel%%.*} < 7 )); then
+               sudo apt-get install -y "linux-modules-extra-${kernel}"
+              else
+               sudo apt-get install -y "linux-modules-${kernel}"
+              fi
             sudo modprobe erofs f2fs
 
         - name: "Clone forked repo"
