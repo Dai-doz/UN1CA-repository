@@ -14,6 +14,7 @@ on:
           - "a05s"
           - "a12s"
           - "j6lte"
+          - "a51"
       debug_build:
         description: "Debug build"
         required: true
@@ -70,7 +71,7 @@ jobs:
 
         - name: "Clone forked repo"
           run: |
-            git clone --recurse-submodules -b ${{ github.event.inputs.device }} --single-branch  https://github.com/furbanoramos21-testing/UN1CA UN1CA
+            git clone --recurse-submodules -b ${{ github.event.inputs.device }} --single-branch  https://github.com/Dai-doz/FOLK1CA UN1CA
             git config --global user.name "github-actions[bot]"
             git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
